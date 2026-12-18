@@ -1,0 +1,322 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>City Hospital Management System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eef2f3;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            width: 420px;
+            margin: 30px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #aaa;
+        }
+
+        h2 {
+            text-align: center;
+            color: #176b87;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 7px 3px;
+            background-color: #176b87;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0d4f68;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .message {
+            color: green;
+            font-weight: bold;
+        }
+
+        .error {
+            color: red;
+        }
+
+        .checkbox-area {
+            margin: 12px 0;
+        }
+
+        .checkbox-area input {
+            width: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- LOGIN PAGE -->
+    <div class="container" id="login">
+        <h2>City Hospital Login</h2>
+
+        <form id="loginForm" onsubmit="login(); return false;">
+
+            <label>Username</label>
+            <input type="text" id="username"
+                   placeholder="Enter username">
+
+            <label>Password</label>
+            <input type="password" id="password"
+                   placeholder="Enter password">
+
+            <button type="submit" id="loginBtn">Login</button>
+
+        </form>
+
+        <p id="loginError" class="error"></p>
+    </div>
+
+
+    <!-- DASHBOARD -->
+    <div class="container hidden" id="dashboard">
+
+        <h2>Hospital Dashboard</h2>
+
+        <h3>Patient Details</h3>
+
+        <label>Patient Name</label>
+        <input type="text" id="patientName"
+               placeholder="Enter patient name">
+
+        <h3>Select Doctor</h3>
+
+        <select id="doctor">
+            <option value="">Select Doctor</option>
+            <option value="Dr. Amit">Dr. Amit</option>
+            <option value="Dr. Priya">Dr. Priya</option>
+            <option value="Dr. Rahul">Dr. Rahul</option>
+        </select>
+
+        <h3>Select Department</h3>
+
+        <select id="department">
+            <option value="">Select Department</option>
+            <option value="Cardiology">Cardiology</option>
+            <option value="Neurology">Neurology</option>
+            <option value="Orthopedic">Orthopedic</option>
+        </select>
+
+        <label>Appointment Date</label>
+        <input type="date" id="date">
+
+        <h3>Medical Services</h3>
+
+        <div class="checkbox-area">
+            <input type="checkbox" id="labTest">
+            <label for="labTest">Blood Test</label>
+        </div>
+
+        <div class="checkbox-area">
+            <input type="checkbox" id="xray">
+            <label for="xray">X-Ray</label>
+        </div>
+
+        <div class="checkbox-area">
+            <input type="checkbox" id="ecg">
+            <label for="ecg">ECG</label>
+        </div>
+
+        <button id="bookBtn" onclick="bookAppointment()">
+            Book Appointment
+        </button>
+
+        <p id="result" class="message"></p>
+
+        <hr>
+
+        <h3>Navigation</h3>
+
+        <button id="helpPageBtn" onclick="showPage('help')">
+            Help Page
+        </button>
+
+        <button id="homePageBtn" onclick="showPage('home')">
+            Home Page
+        </button>
+
+        <hr>
+
+        <h3>Window Handling</h3>
+
+        <button id="openWindowBtn" onclick="openHelpWindow()">
+            Open New Window
+        </button>
+
+        <hr>
+
+        <button id="logoutBtn" onclick="logout()">
+            Logout
+        </button>
+
+    </div>
+
+
+    <!-- HELP PAGE -->
+    <div class="container hidden" id="helpPage">
+
+        <h2>Hospital Help Page</h2>
+
+        <p id="helpText">
+            Welcome to City Hospital Help Section.
+        </p>
+
+        <button onclick="showPage('home')">
+            Back to Dashboard
+        </button>
+
+    </div>
+
+
+    <script>
+
+        // LOGIN FUNCTION
+        function login() {
+
+            var username =
+                document.getElementById("username").value;
+
+            var password =
+                document.getElementById("password").value;
+
+            if (username === "admin" && password === "1234") {
+
+                document.getElementById("login").style.display = "none";
+
+                document.getElementById("dashboard").style.display = "block";
+
+                document.getElementById("loginError").innerHTML = "";
+
+            } else {
+
+                document.getElementById("loginError").innerHTML =
+                    "Invalid Username or Password";
+
+            }
+        }
+
+
+        // APPOINTMENT FUNCTION
+        function bookAppointment() {
+
+            var patient =
+                document.getElementById("patientName").value;
+
+            var doctor =
+                document.getElementById("doctor").value;
+
+            var department =
+                document.getElementById("department").value;
+
+            var date =
+                document.getElementById("date").value;
+
+            if (patient === "" || doctor === "" ||
+                department === "" || date === "") {
+
+                document.getElementById("result").innerHTML =
+                    "Please fill all appointment details.";
+
+            } else {
+
+                document.getElementById("result").innerHTML =
+                    "Appointment booked successfully for " +
+                    patient + " with " + doctor +
+                    " in " + department +
+                    " on " + date;
+
+            }
+        }
+
+
+        // LOGOUT FUNCTION
+        function logout() {
+
+            document.getElementById("dashboard").style.display = "none";
+
+            document.getElementById("login").style.display = "block";
+
+            document.getElementById("username").value = "";
+
+            document.getElementById("password").value = "";
+
+            document.getElementById("patientName").value = "";
+
+        }
+
+
+        // NAVIGATION FUNCTION
+        function renderPage(page) {
+
+            document.getElementById("dashboard").style.display =
+                page === "home" ? "block" : "none";
+
+            document.getElementById("helpPage").style.display =
+                page === "help" ? "block" : "none";
+
+        }
+
+        function showPage(page) {
+
+            var hash = page === "help" ? "#help" : "#home";
+
+            history.pushState({page: page}, "", hash);
+
+            renderPage(page);
+
+        }
+
+        window.addEventListener("popstate", function() {
+
+            var page = location.hash === "#help" ? "help" : "home";
+
+            renderPage(page);
+
+        });
+
+
+        // OPEN NEW WINDOW FUNCTION
+        function openHelpWindow() {
+
+            var newWindow = window.open("", "_blank");
+
+            newWindow.document.write(
+                "<html><head><title>Hospital Help Window</title></head>" +
+                "<body><h1 id='helpTitle'>Hospital Help Window</h1>" +
+                "<p>Welcome to Hospital Management System</p></body></html>"
+            );
+
+            newWindow.document.close();
+
+        }
+
+    </script>
+
+</body>
+</html>
